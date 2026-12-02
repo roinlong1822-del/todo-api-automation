@@ -109,7 +109,7 @@ ruff check .                             # 代码规范
 | GET | `/users/me` | 200 `{id, username}` | 401 无 token / 过期 |
 | POST | `/todos` | **201** `{id, title, priority, status}` | 400 title 空或超长、priority 越界 / 401 |
 | GET | `/todos/{id}` | 200 todo | 404 不存在 / 403 越权 |
-| GET | `/todos` | 200 `{total, page, size, items[]}` | 400 size>50、page<1 |
+| GET | `/todos` | 200 `{total, page, size, items[]}` | 400 size>50、page<1、status 非法(含空串) |
 | GET | `/todos/stats` | 200 `{pending, done}`(两键始终存在) | 401 |
 | DELETE | `/todos/{id}` | **204** 无 body | 404 不存在(含重复删除) |
 | ★ | 写接口 + `X-Inject-Bug: write_fail` | 201 / 204(**库里没写**) | 仅非生产环境生效,响应头回显 `X-Bug-Injected` |
